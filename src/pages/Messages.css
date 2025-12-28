@@ -1,3 +1,5 @@
+/* Messages.css - UPDATED WITH CONVERSATION LIST STYLING */
+
 .message-container {
   min-height: 90vh;
   display: flex;
@@ -26,27 +28,63 @@
   backdrop-filter: blur(10px);
 }
 
-/* Individual message */
-.message {
+/* Search Bar - Matches your style */
+.conversations-search {
+  margin-bottom: 20px;
+
+  top: 0;
+  background: #ffffff;
+  padding: 10px 0;
+  z-index: 10;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  background: rgba(241, 245, 249, 0.7);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+  background: white;
+}
+
+/* Conversation Item - Updated from your .message style */
+.message.conversation-item {
   background: #f1f5f9;
   border-radius: 16px;
   padding: 16px;
   margin-bottom: 16px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-left: 4px solid #38bdf8;
+  border-left: 4px solid transparent;
   position: relative;
   overflow: hidden;
   animation: fadeInUp 0.3s ease-out;
+  cursor: pointer;
 }
 
-.message:hover {
+/* Hover effect matches your style */
+.message.conversation-item:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(56, 189, 248, 0.1);
   background: linear-gradient(145deg, #ffffff, #f1f5f9);
+  border-left-color: rgba(56, 189, 248, 0.3);
 }
 
-/* Message header */
-.message-header {
+/* Active conversation - your blue accent */
+.message.conversation-item.active {
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+/* Conversation Header - Matches your .message-header */
+.conversation-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -55,8 +93,8 @@
   gap: 8px;
 }
 
-/* Username */
-.message-user {
+/* Username - Your blue accent color */
+.conversation-user {
   font-size: 0.85rem;
   font-weight: 700;
   color: #38bdf8;
@@ -66,23 +104,39 @@
   gap: 6px;
 }
 
-.message-user::before {
+/* Keep your bullet style */
+.conversation-user::before {
   content: '•';
   color: #94a3b8;
   font-size: 1.2em;
 }
 
-/* Message text */
-.message-text {
+/* Online dot - matches your green */
+.online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Conversation preview text - matches your style */
+.conversation-preview {
   color: #000000;
   font-size: 1rem;
   line-height: 1.5;
   padding: 8px 0;
   word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* Timestamp */
-.message-time {
+/* Time - matches your style */
+.conversation-time {
   font-size: 0.75rem;
   color: #64748b;
   font-weight: 500;
@@ -92,39 +146,31 @@
   display: inline-block;
 }
 
-/* Smooth scrollbar */
-.message-card::-webkit-scrollbar {
-  width: 8px;
-}
-
-.message-card::-webkit-scrollbar-track {
-  background: rgba(241, 245, 249, 0.5);
+/* Unread badge - your red color */
+.unread-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
   border-radius: 10px;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
 }
 
-.message-card::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #38bdf8, #0ea5e9);
-  border-radius: 10px;
-  border: 2px solid #ffffff;
-}
-
-.message-card::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #0ea5e9, #0284c7);
-}
-
-
+/* Loading states - your original style */
 .message-loading {
   text-align: center;
   padding: 40px;
   color: #64748b;
   font-size: 0.9rem;
-}
-
-.message-empty {
-  text-align: center;
-  padding: 60px 20px;
-  color: #94a3b8;
-  font-size: 0.95rem;
 }
 
 .loading-spinner {
@@ -141,7 +187,7 @@
   to { transform: rotate(360deg); }
 }
 
-
+/* Error states - your original style */
 .message-error {
   text-align: center;
   padding: 40px 20px;
@@ -160,6 +206,7 @@
   margin-top: 8px;
 }
 
+/* Empty states - your original style */
 .message-empty {
   text-align: center;
   padding: 60px 20px;
@@ -179,16 +226,7 @@
   margin-top: 8px;
 }
 
-.message-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-  color: #64748b;
-  font-size: 0.9rem;
-}
-
+/* Animation - your original */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -200,7 +238,27 @@
   }
 }
 
-/* Responsive design */
+/* Scrollbar - your original style */
+.message-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.message-card::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+  border-radius: 10px;
+}
+
+.message-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+}
+
+.message-card::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+}
+
+/* Responsive design - your original breakpoints */
 @media (max-width: 768px) {
   .message-container {
     padding: 16px;
@@ -213,20 +271,24 @@
     border-radius: 16px;
   }
   
-  .message {
+  .message.conversation-item {
     padding: 14px 12px;
-    border-left-width: 3px;
     margin-bottom: 12px;
   }
   
-  .message-text {
+  .conversation-preview {
     font-size: 0.95rem;
   }
   
-  .message-header {
+  .conversation-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+  
+  .unread-badge {
+    top: 12px;
+    right: 12px;
   }
 }
 
@@ -240,20 +302,162 @@
     border-radius: 14px;
   }
   
-  .message {
+  .message.conversation-item {
     padding: 12px;
     margin-bottom: 10px;
   }
   
-  .message-user {
+  .conversation-user {
     font-size: 0.8rem;
   }
   
-  .message-text {
+  .conversation-preview {
     font-size: 0.9rem;
   }
   
-  .message-time {
+  .conversation-time {
     font-size: 0.7rem;
+  }
+  
+  .search-input {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+  
+  .unread-badge {
+    top: 10px;
+    right: 10px;
+    font-size: 0.65rem;
+    min-width: 18px;
+    height: 18px;
+  }
+}
+/* Add these to your existing Messages.css */
+
+/* Search empty state */
+.search-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+}
+
+.search-empty h3 {
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.search-empty .empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  opacity: 0.4;
+}
+
+/* Accessibility improvements */
+.message.conversation-item:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Keyboard navigation */
+.message.conversation-item:focus-visible {
+  box-shadow: 
+    0 0 0 3px rgba(56, 189, 248, 0.3),
+    0 6px 20px rgba(56, 189, 248, 0.15);
+}
+
+/* Active state enhancement */
+.message.conversation-item.active .conversation-user {
+  color: #0ea5e9;
+}
+
+.message.conversation-item.active .conversation-time {
+  background: rgba(56, 189, 248, 0.15);
+  color: #0ea5e9;
+  font-weight: 600;
+}
+
+/* Hover state for unread badge */
+.message.conversation-item:hover .unread-badge {
+  transform: scale(1.05);
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4);
+}
+
+.message.conversation-item.active .unread-badge {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  box-shadow: 0 3px 10px rgba(56, 189, 248, 0.4);
+}
+
+/* Smooth transition for search */
+.conversations-search {
+  transition: all 0.3s ease;
+}
+
+/* Focus styles for search input */
+.search-input:focus {
+  transform: translateY(-1px);
+}
+
+/* Animation for new conversation items */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.message.conversation-item {
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Stagger animation for list items */
+.message.conversation-item:nth-child(1) { animation-delay: 0.05s; }
+.message.conversation-item:nth-child(2) { animation-delay: 0.1s; }
+.message.conversation-item:nth-child(3) { animation-delay: 0.15s; }
+.message.conversation-item:nth-child(4) { animation-delay: 0.2s; }
+.message.conversation-item:nth-child(5) { animation-delay: 0.25s; }
+.message.conversation-item:nth-child(6) { animation-delay: 0.3s; }
+.message.conversation-item:nth-child(7) { animation-delay: 0.35s; }
+.message.conversation-item:nth-child(8) { animation-delay: 0.4s; }
+.message.conversation-item:nth-child(9) { animation-delay: 0.45s; }
+.message.conversation-item:nth-child(10) { animation-delay: 0.5s; }
+
+/* For performance, limit animations */
+@media (prefers-reduced-motion: reduce) {
+  .message.conversation-item,
+  .search-input:focus,
+  .message.conversation-item:hover .unread-badge {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Better empty state for search */
+@media (max-width: 768px) {
+  .search-empty {
+    padding: 40px 20px;
+  }
+  
+  .search-empty h3 {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-empty {
+    padding: 30px 15px;
+  }
+  
+  .search-empty .empty-icon {
+    font-size: 2rem;
+  }
+  
+  .search-empty h3 {
+    font-size: 0.9rem;
   }
 }

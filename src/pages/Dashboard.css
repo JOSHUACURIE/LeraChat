@@ -1,0 +1,298 @@
+/* Dashboard.css */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Desktop Layout (default) - Side by side */
+.messages-list-container {
+  flex: 0 0 400px;
+  max-width: 400px;
+  border-right: 1px solid #e2e8f0;
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.chat-area-container {
+  flex: 1;
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Layout - WhatsApp style */
+@media (max-width: 768px) {
+  .dashboard-content {
+    margin-top: 70px; /* Reduced for mobile */
+    margin-bottom: 70px;
+  }
+  
+  /* Default mobile state: Show only MessagesList */
+  .messages-list-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    z-index: 20;
+    transform: translateX(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .chat-area-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 30;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* When chat is active (WhatsApp style) */
+  .chat-active .messages-list-container {
+    transform: translateX(-100%);
+  }
+  
+  .chat-active .chat-area-container {
+    transform: translateX(0);
+  }
+  
+  /* No transition for initial render */
+  .initial-render .messages-list-container,
+  .initial-render .chat-area-container {
+    transition: none;
+  }
+  
+  /* Adjust header for mobile */
+  .headers {
+    height: 70px;
+  }
+  
+  .header-contents {
+    padding: 12px 16px;
+  }
+  
+  .logo-link img {
+    height: 46px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .dashboard-content {
+    margin-top: 60px;
+    margin-bottom: 60px;
+  }
+  
+  .headers {
+    height: 60px;
+  }
+  
+  .header-contents {
+    padding: 10px 12px;
+  }
+  
+  .logo-link img {
+    height: 40px;
+  }
+  
+  /* Adjust chat area for very small screens */
+  .chat-area-container .chat-header {
+    padding: 12px 16px;
+  }
+  
+  .chat-area-container .message-input-container {
+    padding: 12px 16px;
+  }
+}
+
+/* Tablet landscape */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  .messages-list-container {
+    flex: 0 0 350px;
+  }
+  
+  .dashboard-content {
+    margin-top: 80px;
+  }
+}
+
+/* Desktop adjustments */
+@media (min-width: 1025px) {
+  .dashboard-content {
+    margin-top: 90px;
+    margin-bottom: 80px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 95%;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+  
+  .messages-list-container {
+    border-radius: 20px 0 0 20px;
+  }
+  
+  .chat-area-container {
+    border-radius: 0 20px 20px 0;
+  }
+}
+
+/* Loading states */
+.dashboard-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.dashboard-loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(56, 189, 248, 0.1);
+  border-top-color: #38bdf8;
+  border-radius: 50%;
+  animation: dashboard-spin 1s linear infinite;
+}
+
+@keyframes dashboard-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error state */
+.dashboard-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+}
+
+.dashboard-error-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: #ef4444;
+}
+
+.dashboard-error h3 {
+  color: #dc2626;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+.dashboard-error p {
+  color: #7f1d1d;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.retry-button {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.retry-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+}
+
+/* Smooth transitions for mobile back button */
+.chat-header .back-button {
+  transition: transform 0.3s ease;
+}
+
+.chat-header .back-button:hover {
+  transform: translateX(-4px);
+}
+
+/* Ensure proper stacking on mobile */
+@media (max-width: 768px) {
+  .messages-list-container,
+  .chat-area-container {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+  
+  /* Add subtle gradient background */
+  .dashboard::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    z-index: -1;
+  }
+}
+
+/* Fix for iOS Safari */
+@supports (-webkit-touch-callout: none) {
+  .dashboard {
+    height: -webkit-fill-available;
+  }
+  
+  .dashboard-content {
+    height: -webkit-fill-available;
+  }
+}
+
+/* Prevent horizontal scroll on mobile */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+  
+  .dashboard {
+    overflow-x: hidden;
+  }
+}
+
+/* Animation for chat transition */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}

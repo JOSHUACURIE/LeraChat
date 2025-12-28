@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import './BottomNav.css';
 
-// Icon components
+// Icon components (keep your existing ones)
 const MessagesIcon = ({ active }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z" />
@@ -34,6 +34,14 @@ const MarketplaceIcon = ({ active }) => (
 
 function BottomNav() {
   const [activeTab, setActiveTab] = useState('messages');
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  
+  // Refs for timeouts and intersection observer
+  const scrollTimeoutRef = useRef(null);
+  const hideTimeoutRef = useRef(null);
+  const touchStartYRef = useRef(0);
 
   const navItems = [
     { 
@@ -62,8 +70,146 @@ function BottomNav() {
     }
   ];
 
+  // Handle scroll to show/hide bottom nav
+  const handleScroll = useCallback(() => {
+    const currentScrollY = window.scrollY;
+    const isMobile = window.innerWidth <= 768;
+    
+    // Only apply scroll behavior on mobile
+    if (!isMobile) {
+      setIsVisible(true);
+      return;
+    }
+    
+    // Show/hide based on scroll direction
+    if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      // Scrolling DOWN - hide bottom nav
+      if (isVisible) {
+        setIsVisible(false);
+      }
+    } else if (currentScrollY < lastScrollY) {
+      // Scrolling UP - show bottom nav
+      if (!isVisible) {
+        setIsVisible(true);
+      }
+    }
+    
+    // Check if scrolled for background change
+    setIsScrolled(currentScrollY > 50);
+    
+    setLastScrollY(currentScrollY);
+    
+    // Clear any existing hide timeout
+    if (hideTimeoutRef.current) {
+      clearTimeout(hideTimeoutRef.current);
+    }
+    
+    // Auto-hide after 3 seconds of no scrolling
+    hideTimeoutRef.current = setTimeout(() => {
+      if (currentScrollY > 200 && isVisible) {
+        setIsVisible(false);
+      }
+    }, 3000);
+    
+    // Debounce scroll events
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
+    
+    scrollTimeoutRef.current = setTimeout(() => {
+      // Optional: Show nav when scrolling stops
+      if (currentScrollY < 100 && !isVisible) {
+        setIsVisible(true);
+      }
+    }, 150);
+  }, [lastScrollY, isVisible]);
+
+  // Handle touch events for mobile
+  const handleTouchStart = useCallback((e) => {
+    touchStartYRef.current = e.touches[0].clientY;
+  }, []);
+
+  const handleTouchMove = useCallback((e) => {
+    if (!window.matchMedia('(max-width: 768px)').matches) return;
+    
+    const touchY = e.touches[0].clientY;
+    const touchDiff = touchStartYRef.current - touchY;
+    
+    // If swiping up (scrolling down)
+    if (touchDiff > 10 && isVisible) {
+      setIsVisible(false);
+    }
+    // If swiping down (scrolling up)
+    else if (touchDiff < -10 && !isVisible) {
+      setIsVisible(true);
+    }
+  }, [isVisible]);
+
+  // Setup event listeners
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    
+    // Initial check for mobile
+    const checkInitialState = () => {
+      const isMobile = window.innerWidth <= 768;
+      if (!isMobile) {
+        setIsVisible(true);
+      }
+    };
+    
+    checkInitialState();
+    
+    // Handle resize
+    const handleResize = () => {
+      const isMobile = window.innerWidth <= 768;
+      if (!isMobile) {
+        setIsVisible(true);
+      }
+    };
+    
+    window.addEventListener('resize', handleResize);
+    
+    // Cleanup
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('resize', handleResize);
+      
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+      if (hideTimeoutRef.current) {
+        clearTimeout(hideTimeoutRef.current);
+      }
+    };
+  }, [handleScroll, handleTouchStart, handleTouchMove]);
+
+  // Handle tab click - ensure nav stays visible
+  const handleTabClick = (tabId) => {
+    setActiveTab(tabId);
+    
+    // Show nav when clicking a tab (user interaction)
+    if (!isVisible) {
+      setIsVisible(true);
+      
+      // Auto-hide after 2 seconds
+      if (hideTimeoutRef.current) {
+        clearTimeout(hideTimeoutRef.current);
+      }
+      
+      hideTimeoutRef.current = setTimeout(() => {
+        if (window.scrollY > 200) {
+          setIsVisible(false);
+        }
+      }, 2000);
+    }
+  };
+
   return (
-    <div className="bottom">
+    <div className={`bottom ${isVisible ? 'visible' : 'hidden'} ${isScrolled ? 'scrolled' : ''}`}>
       <div className="bottom-nav">
         <ul className="navigations"> 
           {navItems.map((item) => {
@@ -74,14 +220,30 @@ function BottomNav() {
               <li className='bottom-item' key={item.id}>
                 <a 
                   className={`nav-link ${isActive ? 'active' : ''}`}
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => handleTabClick(item.id)}
+                  aria-label={item.label}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleTabClick(item.id);
+                    }
+                  }}
                 >
                   <div className="nav-icon">
                     <Icon active={isActive} />
+                    {item.notification > 0 && (
+                      <span className="nav-notification-mobile">
+                        {item.notification > 9 ? '9+' : item.notification}
+                      </span>
+                    )}
                   </div>
                   <span className="nav-text">{item.label}</span>
                   {item.notification > 0 && (
-                    <span className="nav-notification">{item.notification}</span>
+                    <span className="nav-notification">
+                      {item.notification > 9 ? '9+' : item.notification}
+                    </span>
                   )}
                 </a>
               </li>

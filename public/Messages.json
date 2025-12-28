@@ -1,94 +1,240 @@
 {
-  "messages": [
+  "currentUser": {
+    "id": "current_user",
+    "name": "My Profile",
+    "avatar": "/avatars/me.jpg",
+    "status": "online"
+  },
+  
+  "conversations": [
     {
-      "id": 1,
-      "user": "Joshua Juma",
-      "message": "Let us do programming today",
-      "timestamp": "2025-12-28T06:10:00Z"
+      "id": "conv_001",
+      "userId": "user_001",
+      "userName": "Joshua Juma",
+      "userAvatar": "/avatars/joshua.jpg",
+      "status": "online",
+      "unreadCount": 3,
+      "lastActivity": "2025-12-28T08:15:00Z",
+      "messages": [
+        {
+          "id": "msg_001_001",
+          "text": "Let us do programming today",
+          "senderId": "user_001",
+          "timestamp": "2025-12-28T06:10:00Z",
+          "type": "text",
+          "status": "delivered"
+        },
+        {
+          "id": "msg_001_002",
+          "text": "I'm working on a new React project",
+          "senderId": "current_user",
+          "timestamp": "2025-12-28T07:30:00Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_001_003",
+          "text": "Can we collaborate on it?",
+          "senderId": "user_001",
+          "timestamp": "2025-12-28T08:15:00Z",
+          "type": "text",
+          "status": "delivered"
+        }
+      ]
     },
     {
-      "id": 2,
-      "user": "Vidah Limaya",
-      "message": "Idhi Nade Jaduong",
-      "timestamp": "2025-12-28T06:11:15Z"
+      "id": "conv_002",
+      "userId": "user_002",
+      "userName": "Vidah Limaya",
+      "userAvatar": "/avatars/vidah.jpg",
+      "status": "offline",
+      "unreadCount": 1,
+      "lastActivity": "2025-12-27T22:45:00Z",
+      "messages": [
+        {
+          "id": "msg_002_001",
+          "text": "Idhi Nade Jaduong",
+          "senderId": "user_002",
+          "timestamp": "2025-12-28T06:11:15Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_002_002",
+          "text": "Sawa, what time?",
+          "senderId": "current_user",
+          "timestamp": "2025-12-28T10:20:00Z",
+          "type": "text",
+          "status": "delivered"
+        },
+        {
+          "id": "msg_002_003",
+          "text": "I'll confirm and get back to you",
+          "senderId": "user_002",
+          "timestamp": "2025-12-28T12:30:00Z",
+          "type": "text",
+          "status": "read"
+        }
+      ]
     },
     {
-      "id": 3,
-      "user": "Partias Mwende",
-      "message": "Long time how have you been",
-      "timestamp": "2025-12-28T06:12:30Z"
+      "id": "conv_003",
+      "userId": "user_003",
+      "userName": "Partias Mwende",
+      "userAvatar": "/avatars/caro.jpeg",
+      "status": "online",
+      "unreadCount": 0,
+      "lastActivity": "2025-12-28T09:45:00Z",
+      "messages": [
+        {
+          "id": "msg_003_001",
+          "text": "Long time how have you been?",
+          "senderId": "user_003",
+          "timestamp": "2025-12-28T06:12:30Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_003_002",
+          "text": "I've been great! Working on this chat app",
+          "senderId": "current_user",
+          "timestamp": "2025-12-28T09:30:00Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_003_003",
+          "text": "That's awesome! Show me when it's done",
+          "senderId": "user_003",
+          "timestamp": "2025-12-28T09:45:00Z",
+          "type": "text",
+          "status": "read"
+        }
+      ]
     },
     {
-      "id": 4,
-      "user": "Mary Juma",
-      "message": "You know what, Dad is now rich",
-      "timestamp": "2025-12-28T06:13:45Z"
+      "id": "conv_004",
+      "userId": "user_004",
+      "userName": "Mary Juma",
+      "userAvatar": "/avatars/mary.jpg",
+      "status": "online",
+      "unreadCount": 2,
+      "lastActivity": "2025-12-28T11:20:00Z",
+      "messages": [
+        {
+          "id": "msg_004_001",
+          "text": "You know what, Dad is now rich",
+          "senderId": "user_004",
+          "timestamp": "2025-12-28T06:13:45Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_004_002",
+          "text": "Wow! How did that happen?",
+          "senderId": "current_user",
+          "timestamp": "2025-12-28T10:10:00Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_004_003",
+          "text": "He invested in that startup I told you about",
+          "senderId": "user_004",
+          "timestamp": "2025-12-28T11:20:00Z",
+          "type": "text",
+          "status": "delivered"
+        }
+      ]
     },
     {
-      "id": 5,
-      "user": "Jaoko Grace",
-      "message": "I will be travelling tomorrow not today kindly",
-      "timestamp": "2025-12-28T06:15:00Z"
+      "id": "conv_005",
+      "userId": "user_005",
+      "userName": "Jaoko Grace",
+      "userAvatar": "/avatars/grace.jpg",
+      "status": "offline",
+      "unreadCount": 0,
+      "lastActivity": "2025-12-27T18:30:00Z",
+      "messages": [
+        {
+          "id": "msg_005_001",
+          "text": "I will be travelling tomorrow not today kindly",
+          "senderId": "user_005",
+          "timestamp": "2025-12-28T06:15:00Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_005_002",
+          "text": "Safe travels! Which destination?",
+          "senderId": "current_user",
+          "timestamp": "2025-12-28T08:45:00Z",
+          "type": "text",
+          "status": "read"
+        }
+      ]
     },
     {
-      "id": 6,
-      "user": "Smith Juma",
-      "message": "I have taken position one in our school and the school has promised to take us out to Mombasa over the holiday",
-      "timestamp": "2025-12-28T06:16:20Z"
+      "id": "conv_006",
+      "userId": "user_006",
+      "userName": "Smith Juma",
+      "userAvatar": "/avatars/smith.jpg",
+      "status": "online",
+      "unreadCount": 0,
+      "lastActivity": "2025-12-28T07:30:00Z",
+      "messages": [
+        {
+          "id": "msg_006_001",
+          "text": "I have taken position one in our school and the school has promised to take us out to Mombasa over the holiday",
+          "senderId": "user_006",
+          "timestamp": "2025-12-28T06:16:20Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_006_002",
+          "text": "Congratulations! That's amazing news 🎉",
+          "senderId": "current_user",
+          "timestamp": "2025-12-28T07:30:00Z",
+          "type": "text",
+          "status": "read"
+        }
+      ]
     },
     {
-      "id": 7,
-      "user": "Tonny Juma",
-      "message": "I have invented a new machine that is being used by the whole village",
-      "timestamp": "2025-12-28T06:17:40Z"
-    },
-    {
-      "id": 8,
-      "user": "Linet Achieng",
-      "message": "Has anyone completed the assignment that was given yesterday",
-      "timestamp": "2025-12-28T06:18:55Z"
-    },
-    {
-      "id": 9,
-      "user": "Brian Otieno",
-      "message": "The network has been very slow since morning",
-      "timestamp": "2025-12-28T06:20:10Z"
-    },
-    {
-      "id": 10,
-      "user": "Mercy Atieno",
-      "message": "Please remind me of the meeting scheduled for tomorrow",
-      "timestamp": "2025-12-28T06:21:25Z"
-    },
-    {
-      "id": 11,
-      "user": "Kevin Ouma",
-      "message": "I am learning React and it is becoming interesting day by day",
-      "timestamp": "2025-12-28T06:22:40Z"
-    },
-    {
-      "id": 12,
-      "user": "Nancy Wambui",
-      "message": "The weather today looks like it might rain heavily",
-      "timestamp": "2025-12-28T06:23:55Z"
-    },
-    {
-      "id": 13,
-      "user": "Peter Mwangi",
-      "message": "I just finished building my first web application",
-      "timestamp": "2025-12-28T06:25:10Z"
-    },
-    {
-      "id": 14,
-      "user": "Faith Njeri",
-      "message": "We should plan for a group discussion this weekend",
-      "timestamp": "2025-12-28T06:26:30Z"
-    },
-    {
-      "id": 15,
-      "user": "Daniel Kibet",
-      "message": "Let us test the chat system with more messages",
-      "timestamp": "2025-12-28T06:27:45Z"
+      "id": "conv_007",
+      "userId": "user_007",
+      "userName": "Tonny Juma",
+      "userAvatar": "/avatars/tonny.jpg",
+      "status": "online",
+      "unreadCount": 1,
+      "lastActivity": "2025-12-28T14:20:00Z",
+      "messages": [
+        {
+          "id": "msg_007_001",
+          "text": "I have invented a new machine that is being used by the whole village",
+          "senderId": "user_007",
+          "timestamp": "2025-12-28T06:17:40Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_007_002",
+          "text": "That's incredible! What does it do?",
+          "senderId": "current_user",
+          "timestamp": "2025-12-28T11:15:00Z",
+          "type": "text",
+          "status": "read"
+        },
+        {
+          "id": "msg_007_003",
+          "text": "It's a solar-powered water purifier for remote areas",
+          "senderId": "user_007",
+          "timestamp": "2025-12-28T14:20:00Z",
+          "type": "text",
+          "status": "delivered"
+        }
+      ]
     }
   ]
 }

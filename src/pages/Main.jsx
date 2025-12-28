@@ -1,12 +1,8 @@
-import Header from '../components/layout/Header'
-import BottomNav from '../components/layout/BottomNavbar'
-import { Messages } from './Messages'
+import Dashboard from "./Dashboard"
 export const Main=()=>{
     return(
         <div>
-<Header/>
-<Messages/>
-<BottomNav/>
+<Dashboard/>
         </div>
     )
 }

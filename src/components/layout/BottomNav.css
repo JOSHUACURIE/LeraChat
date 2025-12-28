@@ -185,3 +185,208 @@
 .nav-link.active .nav-icon {
   animation: pulse 2s infinite;
 }
+/* Add these to your existing BottomNav.css */
+
+/* Bottom Nav Visibility States */
+.bottom {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.3s ease,
+              background-color 0.3s ease;
+}
+
+.bottom.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.bottom.hidden {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Scrolled state - more opaque background */
+.bottom.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(30px);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 -4px 30px rgba(0, 0, 0, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+/* Mobile notification badge (on icon) */
+.nav-notification-mobile {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 8px;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+  display: none; /* Hide by default, show on mobile */
+}
+
+/* Animation for appearing/disappearing */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.bottom.visible {
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bottom.hidden {
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+  .bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 
+      0 -4px 30px rgba(0, 0, 0, 0.08),
+      0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  }
+  
+  /* Show mobile notification badge */
+  .nav-notification-mobile {
+    display: flex;
+  }
+  
+  /* Hide desktop notification badge on mobile */
+  .nav-notification {
+    display: none;
+  }
+  
+  /* Adjust for safe areas on iOS */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    .bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+  
+  /* Larger tap targets for mobile */
+  .nav-link {
+    padding: 16px 8px;
+  }
+  
+  .nav-icon {
+    width: 52px;
+    height: 52px;
+  }
+  
+  /* Pulse animation for notifications */
+  .nav-notification-mobile {
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    70% {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+  }
+}
+
+/* Desktop - always visible */
+@media (min-width: 769px) {
+  .bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+  }
+  
+  .bottom.hidden {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    pointer-events: all;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .bottom-nav {
+    padding: 12px 16px;
+  }
+  
+  .nav-link {
+    padding: 14px 6px;
+  }
+  
+  .nav-icon {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .nav-text {
+    font-size: 0.65rem;
+  }
+}
+
+/* Accessibility: Focus styles */
+.nav-link:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .bottom,
+  .bottom.visible,
+  .bottom.hidden,
+  .nav-notification-mobile {
+    animation: none;
+    transition: none;
+  }
+}

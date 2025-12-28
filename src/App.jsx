@@ -3,7 +3,7 @@ import { Main } from './pages/Main';
 import Login from './pages/auth/Login';
 import Mainflow from './utils/Mainflow';
 import Signupflow from './pages/auth/Signupflow';
-import { Messages } from './pages/Messages';
+
 function App() {
 
 
@@ -18,7 +18,7 @@ function App() {
       <Route path="/form" element={<Mainflow/>}/>
  <Route path='/signup' element={<Signupflow/>}/>
  <Route path='/dashboard' element={<Main/>}/>
- <Route path='/messages' element={<Messages/>}/>
+
 
     </Routes>
    
