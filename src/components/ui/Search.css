@@ -1,0 +1,35 @@
+.search{
+
+}
+
+.search-input {
+  width: 200px;
+  height: 36px;
+  padding: 0 12px;
+
+  background-color: #eaf6fb; 
+  color: #0b3c4a;
+
+  border: 1px solid rgb(18, 89, 110);
+  border-radius: 8px;
+
+  font-size: 0.95rem;
+  outline: none;
+
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.search-input:focus {
+  background-color: #ffffff;
+  border-color: rgb(18, 89, 110);
+  box-shadow: 0 0 0 2px rgba(18, 89, 110, 0.25);
+}
+
+
+@media(max-width: 768px){
+   .search-input {
+    width: 30px;
+    height: 34px;
+    font-size: 0.9rem;
+    padding: 0 10px;
+  }
+}

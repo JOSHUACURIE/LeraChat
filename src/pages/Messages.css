@@ -1,0 +1,259 @@
+.message-container {
+  min-height: 90vh;
+  display: flex;
+  justify-content: left;
+  align-items: flex-start;
+  padding: 20px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  position: relative;
+  top: 75px;
+}
+
+.message-card {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  min-height: 400px;
+  max-height: 70vh;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  overflow-y: auto;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.02),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+/* Individual message */
+.message {
+  background: #f1f5f9;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 4px solid #38bdf8;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.message:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.1);
+  background: linear-gradient(145deg, #ffffff, #f1f5f9);
+}
+
+/* Message header */
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Username */
+.message-user {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.message-user::before {
+  content: '•';
+  color: #94a3b8;
+  font-size: 1.2em;
+}
+
+/* Message text */
+.message-text {
+  color: #000000;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 8px 0;
+  word-break: break-word;
+}
+
+/* Timestamp */
+.message-time {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  display: inline-block;
+}
+
+/* Smooth scrollbar */
+.message-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.message-card::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+  border-radius: 10px;
+}
+
+.message-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+}
+
+.message-card::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+}
+
+
+.message-loading {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.message-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(56, 189, 248, 0.1);
+  border-top-color: #38bdf8;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+.message-error {
+  text-align: center;
+  padding: 40px 20px;
+  color: #dc2626;
+  font-size: 0.9rem;
+}
+
+.error-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.error-subtext {
+  color: #64748b;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.message-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.empty-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.empty-subtext {
+  color: #64748b;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.message-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .message-container {
+    padding: 16px;
+    align-items: stretch;
+  }
+  
+  .message-card {
+    max-height: 85vh;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+  
+  .message {
+    padding: 14px 12px;
+    border-left-width: 3px;
+    margin-bottom: 12px;
+  }
+  
+  .message-text {
+    font-size: 0.95rem;
+  }
+  
+  .message-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-container {
+    padding: 12px;
+  }
+  
+  .message-card {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+  
+  .message {
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  
+  .message-user {
+    font-size: 0.8rem;
+  }
+  
+  .message-text {
+    font-size: 0.9rem;
+  }
+  
+  .message-time {
+    font-size: 0.7rem;
+  }
+}

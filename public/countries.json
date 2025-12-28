@@ -1,0 +1,24 @@
+{
+  "countries": [
+    {
+      "code": "KE",
+      "name": "Kenya"
+    },
+    {
+      "code": "UG",
+      "name": "Uganda"
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania"
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda"
+    },
+    {
+        "code":"SA",
+        "name":"South Africa"
+    }
+  ]
+}

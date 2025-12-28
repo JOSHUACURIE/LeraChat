@@ -1,0 +1,9 @@
+.form-data{
+    display: grid;
+}
+
+.data{
+    align-items: start;
+    display: flex;
+    gap: 8px;
+}
